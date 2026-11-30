@@ -65,22 +65,6 @@ void Renderer::updateAnimations(float deltaTime) {
     }
 }
 
-    const char keys[4] = {'D', 'F', 'J', 'K'};
-    for (int lane = 0; lane < 4; ++lane) {
-        int startX = 16 + (lane * 5);
-        if (lanePulseTimer[lane] > 0.0f) {
-            attron(COLOR_PAIR(3) | A_BOLD);
-            mvprintw(20, startX - 1, "(   )");
-            mvprintw(21, startX, " %c ", keys[lane]);
-            attroff(COLOR_PAIR(3) | A_BOLD);
-        } else {
-            attron(COLOR_PAIR(1));
-            mvprintw(20, startX, "---");
-            mvprintw(21, startX, " %c ", keys[lane]);
-            attroff(COLOR_PAIR(1));
-        }
-    }
-
 void Renderer::drawMainMenu(const std::vector<SongEntry>& songs, int selectedIndex) {
     if (!initialized) {
         return;
@@ -176,6 +160,22 @@ void Renderer::drawUI(int score, int combo, float currentTime) {
     attroff(COLOR_PAIR(1));
     mvprintw(20, 15, "+----+----+----+----+");
     attroff(COLOR_PAIR(1));
+
+    const char keys[4] = {'D', 'F', 'J', 'K'};
+    for (int lane = 0; lane < 4; ++lane) {
+        int startX = 16 + (lane * 5);
+        if (lanePulseTimer[lane] > 0.0f) {
+            attron(COLOR_PAIR(3) | A_BOLD);
+            mvprintw(20, startX - 1, "(   )");
+            mvprintw(21, startX, " %c ", keys[lane]);
+            attroff(COLOR_PAIR(3) | A_BOLD);
+        } else {
+            attron(COLOR_PAIR(1));
+            mvprintw(20, startX, "---");
+            mvprintw(21, startX, " %c ", keys[lane]);
+            attroff(COLOR_PAIR(1));
+        }
+    }
 }
 
 void Renderer::drawNote(int lane, int y) {

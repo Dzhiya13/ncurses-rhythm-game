@@ -1,4 +1,4 @@
-#include "renderer.h"
+#include "../include/renderer.h"
 #include <ncurses.h>
 
 Renderer::Renderer() : initialized(false) {}

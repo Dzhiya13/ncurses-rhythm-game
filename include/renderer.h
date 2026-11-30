@@ -41,6 +41,7 @@ public:
 
 private:
     bool initialized;
+    float lanePulseTimer[4];
 };
 
 #endif

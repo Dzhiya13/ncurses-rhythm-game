@@ -65,9 +65,6 @@ void Renderer::updateAnimations(float deltaTime) {
     }
 }
 
-mvprintw(20, 15, "+----+----+----+----+");
-    attroff(COLOR_PAIR(1));
-
     const char keys[4] = {'D', 'F', 'J', 'K'};
     for (int lane = 0; lane < 4; ++lane) {
         int startX = 16 + (lane * 5);
@@ -177,6 +174,8 @@ void Renderer::drawUI(int score, int combo, float currentTime) {
     }
 
     mvprintw(21, 16, "  D    F    J    K");
+    attroff(COLOR_PAIR(1));
+    mvprintw(20, 15, "+----+----+----+----+");
     attroff(COLOR_PAIR(1));
 }
 

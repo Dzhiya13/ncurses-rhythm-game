@@ -1,6 +1,6 @@
-#include "../include/audio.h"
-#include "../include/chart.h"
-#include "../include/renderer.h"
+#include "audio.h"
+#include "chart.h"
+#include "renderer.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>

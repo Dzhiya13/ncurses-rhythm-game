@@ -1,4 +1,4 @@
-#include "../include/chart.h"
+#include "chart.h"
 #include <fstream>
 #include <sstream>
 

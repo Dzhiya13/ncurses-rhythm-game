@@ -22,8 +22,10 @@ void Renderer::init() {
     if (has_colors()) {
         start_color();
         init_pair(1, COLOR_CYAN, COLOR_BLACK);   
-        init_pair(2, COLOR_GREEN, COLOR_BLACK);  
+        init_pair(2, COLOR_GREEN, COLOR_BLACK); 
         init_pair(3, COLOR_YELLOW, COLOR_BLACK); 
+        init_pair(4, COLOR_RED, COLOR_BLACK);    
+    }
 
     initialized = true;
 }
@@ -42,6 +44,75 @@ void Renderer::clearScreen() {
     erase();
 }
 
+void Renderer::drawMainMenu(const std::vector<SongEntry>& songs, int selectedIndex) {
+    if (!initialized) {
+        return;
+    }
+
+    attron(COLOR_PAIR(1));
+    box(stdscr, 0, 0);
+    mvprintw(2, 4, "=== SALAM BUUYAH RHYTHM GAME ===");
+    mvprintw(4, 4, "Pilih Lagu:");
+    attroff(COLOR_PAIR(1));
+
+    int exitIndex = static_cast<int>(songs.size());
+    for (size_t i = 0; i < songs.size(); ++i) {
+        int row = 6 + static_cast<int>(i);
+        if (static_cast<int>(i) == selectedIndex) {
+            attron(COLOR_PAIR(2) | A_BOLD);
+            mvprintw(row, 6, "> %s", songs[i].title.c_str());
+            attroff(COLOR_PAIR(2) | A_BOLD);
+        } else {
+            mvprintw(row, 6, "  %s", songs[i].title.c_str());
+        }
+    }
+
+    int exitRow = 6 + exitIndex + 1;
+    if (selectedIndex == exitIndex) {
+        attron(COLOR_PAIR(4) | A_BOLD);
+        mvprintw(exitRow, 6, "> Keluar");
+        attroff(COLOR_PAIR(4) | A_BOLD);
+    } else {
+        mvprintw(exitRow, 6, "  Keluar");
+    }
+
+    attron(COLOR_PAIR(1));
+    mvprintw(exitRow + 3, 4, "[W/S] Navigasi | [Enter] Pilih");
+    attroff(COLOR_PAIR(1));
+}
+
+void Renderer::drawDifficultyMenu(const std::string& songTitle, int selectedDifficulty) {
+    if (!initialized) {
+        return;
+    }
+
+    const char* difficulties[] = {
+        "Medium  (approachTime: 1.50s)",
+        "Sulit   (approachTime: 0.95s)"
+    };
+
+    attron(COLOR_PAIR(1));
+    box(stdscr, 0, 0);
+    mvprintw(2, 4, "=== PILIH TINGKAT KESULITAN ===");
+    mvprintw(4, 4, "Lagu terpilih: %s", songTitle.c_str());
+    attroff(COLOR_PAIR(1));
+
+    for (int i = 0; i < 2; ++i) {
+        int row = 7 + (i * 2);
+        if (i == selectedDifficulty) {
+            attron(COLOR_PAIR(2) | A_BOLD);
+            mvprintw(row, 6, "> %s", difficulties[i]);
+            attroff(COLOR_PAIR(2) | A_BOLD);
+        } else {
+            mvprintw(row, 6, "  %s", difficulties[i]);
+        }
+    }
+
+    attron(COLOR_PAIR(1));
+    mvprintw(13, 4, "[W/S] Pilih | [Enter] Mulai | [ESC/B] Kembali");
+    attroff(COLOR_PAIR(1));
+}
+
 void Renderer::drawUI(int score, int combo, float currentTime) {
     if (!initialized) {
         return;
@@ -54,7 +125,7 @@ void Renderer::drawUI(int score, int combo, float currentTime) {
     mvprintw(4, 4, "Score : %d", score);
     mvprintw(5, 4, "Combo : %d", combo);
     mvprintw(6, 4, "Time  : %.2fs", currentTime);
-    mvprintw(8, 4, "Tekan F, G, H, J | Q untuk keluar");
+    mvprintw(8, 4, "Tekan D, F, J, K | Q untuk akhiri");
 
     for (int i = 10; i <= 20; i++) {
         mvprintw(i, 15, "|");
@@ -64,7 +135,7 @@ void Renderer::drawUI(int score, int combo, float currentTime) {
         mvprintw(i, 35, "|");
     }
 
-    mvprintw(21, 16, "  F    G    H    J");
+    mvprintw(21, 16, "  D    F    J    K");
     attroff(COLOR_PAIR(1));
 }
 
@@ -89,6 +160,33 @@ void Renderer::showFeedback(const char* text) {
     attron(COLOR_PAIR(3));
     mvprintw(23, 16, "%-12s", text);
     attroff(COLOR_PAIR(3));
+}
+
+void Renderer::drawResultScreen(const GameResult& result) {
+    if (!initialized) {
+        return;
+    }
+
+    attron(COLOR_PAIR(1));
+    box(stdscr, 0, 0);
+    mvprintw(2, 4, "=== HASIL AKHIR PERMAINAN ===");
+    mvprintw(4, 4, "Lagu         : %s", result.songTitle.c_str());
+    mvprintw(5, 4, "Kesulitan    : %s", result.difficultyName.c_str());
+    attroff(COLOR_PAIR(1));
+
+    mvprintw(7, 4, "Skor         : %d", result.score);
+    mvprintw(8, 4, "Max Combo    : %d", result.maxCombo);
+    mvprintw(9, 4, "Total Hit    : %d / %d", result.totalHits, result.totalNotes);
+    mvprintw(10, 4, "Akurasi      : %.2f%%", result.accuracy);
+
+    int rankColor = (result.rank == "F" || result.rank == "D") ? 4 : 3;
+    attron(COLOR_PAIR(rankColor) | A_BOLD);
+    mvprintw(12, 4, "RANK         : %s", result.rank.c_str());
+    attroff(COLOR_PAIR(rankColor) | A_BOLD);
+
+    attron(COLOR_PAIR(1));
+    mvprintw(15, 4, "[Enter / Space] Kembali ke Main Menu");
+    attroff(COLOR_PAIR(1));
 }
 
 void Renderer::refreshScreen() {

@@ -6,7 +6,7 @@ namespace {
 ma_engine engine;
 ma_sound music;
 bool isAudioInitialized = false;
-} // namespace
+}
 
 bool initAndPlayMusic(const char* filePath) {
     if (isAudioInitialized) {

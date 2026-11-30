@@ -80,7 +80,6 @@ void Renderer::updateAnimations(float deltaTime) {
             attroff(COLOR_PAIR(1));
         }
     }
-}
 
 void Renderer::drawMainMenu(const std::vector<SongEntry>& songs, int selectedIndex) {
     if (!initialized) {

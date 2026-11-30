@@ -21,10 +21,9 @@ void Renderer::init() {
 
     if (has_colors()) {
         start_color();
-        init_pair(1, COLOR_CYAN, COLOR_BLACK);   // Border & rel
-        init_pair(2, COLOR_GREEN, COLOR_BLACK);  // Not aktif
-        init_pair(3, COLOR_YELLOW, COLOR_BLACK); // Feedback
-    }
+        init_pair(1, COLOR_CYAN, COLOR_BLACK);   
+        init_pair(2, COLOR_GREEN, COLOR_BLACK);  
+        init_pair(3, COLOR_YELLOW, COLOR_BLACK); 
 
     initialized = true;
 }

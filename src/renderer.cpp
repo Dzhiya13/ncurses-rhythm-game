@@ -44,6 +44,43 @@ void Renderer::clearScreen() {
     erase();
 }
 
+void Renderer::triggerLanePress(int lane) {
+    if (lane >= 0 && lane < 4) {
+        lanePulseTimer[lane] = 0.12f;
+    }
+}
+
+void Renderer::updateAnimations(float deltaTime) {
+    for (int i = 0; i < 4; ++i) {
+        if (lanePulseTimer[i] > 0.0f) {
+            lanePulseTimer[i] -= deltaTime;
+            if (lanePulseTimer[i] < 0.0f) {
+                lanePulseTimer[i] = 0.0f;
+            }
+        }
+    }
+}
+
+mvprintw(20, 15, "+----+----+----+----+");
+    attroff(COLOR_PAIR(1));
+
+    const char keys[4] = {'D', 'F', 'J', 'K'};
+    for (int lane = 0; lane < 4; ++lane) {
+        int startX = 16 + (lane * 5);
+        if (lanePulseTimer[lane] > 0.0f) {
+            attron(COLOR_PAIR(3) | A_BOLD);
+            mvprintw(20, startX - 1, "(   )");
+            mvprintw(21, startX, " %c ", keys[lane]);
+            attroff(COLOR_PAIR(3) | A_BOLD);
+        } else {
+            attron(COLOR_PAIR(1));
+            mvprintw(20, startX, "---");
+            mvprintw(21, startX, " %c ", keys[lane]);
+            attroff(COLOR_PAIR(1));
+        }
+    }
+}
+
 void Renderer::drawMainMenu(const std::vector<SongEntry>& songs, int selectedIndex) {
     if (!initialized) {
         return;
@@ -87,8 +124,8 @@ void Renderer::drawDifficultyMenu(const std::string& songTitle, int selectedDiff
     }
 
     const char* difficulties[] = {
-        "Medium  (approachTime: 1.50s)",
-        "Sulit   (approachTime: 0.95s)"
+        "Medium",
+        "Sulit"
     };
 
     attron(COLOR_PAIR(1));
@@ -109,7 +146,7 @@ void Renderer::drawDifficultyMenu(const std::string& songTitle, int selectedDiff
     }
 
     attron(COLOR_PAIR(1));
-    mvprintw(13, 4, "[W/S] Pilih | [Enter] Mulai | [ESC/B] Kembali");
+    mvprintw(13, 4, "[W/S] Pilih | [Enter] Mulai | [B] Kembali");
     attroff(COLOR_PAIR(1));
 }
 
@@ -147,7 +184,7 @@ void Renderer::drawNote(int lane, int y) {
     int startX = 16 + (lane * 5);
     if (y >= 10 && y <= 20) {
         attron(COLOR_PAIR(2));
-        mvprintw(y, startX, "[O]");
+        mvprintw(y, startX, "O");
         attroff(COLOR_PAIR(2));
     }
 }

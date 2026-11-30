@@ -33,6 +33,8 @@ public:
     void drawDifficultyMenu(const std::string& songTitle, int selectedDifficulty);
     void drawUI(int score, int combo, float currentTime);
     void drawNote(int lane, int y);
+    void triggerLanePress(int lane);
+    void updateAnimations(float deltaTime);
     void showFeedback(const char* text);
     void drawResultScreen(const GameResult& result);
     void refreshScreen();

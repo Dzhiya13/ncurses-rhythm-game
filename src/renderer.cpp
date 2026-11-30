@@ -1,7 +1,11 @@
-#include "renderer.h"
+#include "../include/renderer.h"
 #include <ncurses.h>
 
-Renderer::Renderer() : initialized(false) {}
+Renderer::Renderer() : initialized(false) {
+    for (int i = 0; i < 4; ++i) {
+        lanePulseTimer[i] = 0.0f;
+    }
+}
 
 Renderer::~Renderer() {
     close();

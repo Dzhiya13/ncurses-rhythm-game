@@ -1,6 +1,6 @@
 #define MINIAUDIO_IMPLEMENTATION
-#include "miniaudio.h"
-#include "audio.h"
+#include "../include/miniaudio.h"
+#include "../include/audio.h"
 
 namespace {
 ma_engine engine;

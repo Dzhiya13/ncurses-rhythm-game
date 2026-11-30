@@ -1,6 +1,6 @@
-#include "audio.h"
-#include "chart.h"
-#include "renderer.h"
+#include "../include/audio.h"
+#include "../include/chart.h"
+#include "../include/renderer.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -147,8 +147,14 @@ int main() {
             auto fallbackStart = std::chrono::steady_clock::now();
             bool playing = true;
 
+            auto prevFrame = std::chrono::steady_clock::now();
+
             while (playing && appRunning) {
                 auto frameStart = std::chrono::steady_clock::now();
+                float deltaTime = std::chrono::duration<float>(frameStart - prevFrame).count();
+                prevFrame = frameStart;
+
+                renderer.updateAnimations(deltaTime);
 
                 float currentTime = 0.0f;
                 if (audioOk) {
@@ -172,6 +178,8 @@ int main() {
                     if (pressedLane != -1) {
                         int bestIdx = -1;
                         float bestDiff = hitWindowSec;
+
+                        renderer.triggerLanePress(pressedLane);
 
                         for (size_t i = 0; i < notes.size(); ++i) {
                             if (!notes[i].hit && !notes[i].missed && notes[i].lane == pressedLane) {

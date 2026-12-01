@@ -199,7 +199,7 @@ int main() {
                                 maxCombo = combo;
                             }
 
-                            if (bestDiff <= 1.0f) {
+                            if (bestDiff <= 0.8f) {
                                 score += 100 + (combo * 5);
                                 feedback = "PERFECT!";
                             } else {

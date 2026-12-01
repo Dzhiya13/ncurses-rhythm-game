@@ -51,7 +51,7 @@ std::string calculateRank(float accuracy) {
 }
 
 float getApproachTimeByDifficulty(int difficultyIndex) {
-    return (difficultyIndex == 1) ? 0.95f : 1.50f;
+    return (difficultyIndex == 1) ? 0.6f : 1f;
 }
 
 std::string getDifficultyLabel(int difficultyIndex) {
@@ -61,8 +61,8 @@ std::string getDifficultyLabel(int difficultyIndex) {
 
 int main() {
     std::vector<SongEntry> songs = {
-        {"Track 01 - Sample Song", "assets/chart_lagu.txt", "assets/music.mp3"},
-        {"Track 02 - Second Song", "assets/chart_lagu2.txt", "assets/music2.mp3"}
+        {"Track 01 - Sample Song", "assets/chart_lagu.txt", "assets/lagu.mp3"},
+        {"Track 02 - Second Song", "assets/chart_lagu2.txt", "assets/lagu2.mp3"}
     };
 
     Renderer renderer;

@@ -186,7 +186,7 @@ void Renderer::drawNote(int lane, int y) {
     int startX = 16 + (lane * 5);
     if (y >= 10 && y <= 20) {
         attron(COLOR_PAIR(2));
-        mvprintw(y, startX, "O");
+        mvprintw(y, startX, "[O]");
         attroff(COLOR_PAIR(2));
     }
 }

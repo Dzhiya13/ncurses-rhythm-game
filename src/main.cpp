@@ -51,7 +51,7 @@ std::string calculateRank(float accuracy) {
 }
 
 float getApproachTimeByDifficulty(int difficultyIndex) {
-    return (difficultyIndex == 1) ? 0.6f : 1f;
+    return (difficultyIndex == 1) ? 0.6f : 1.0f;
 }
 
 std::string getDifficultyLabel(int difficultyIndex) {

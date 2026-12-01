@@ -41,7 +41,7 @@ bool isEnterKey(int ch) {
 }
 
 std::string calculateRank(float accuracy) {
-    if (accuracy >= 98.0f) return "SS";
+    if (accuracy >= 100.0f) return "SS";
     if (accuracy >= 95.0f) return "S";
     if (accuracy >= 90.0f) return "A";
     if (accuracy >= 80.0f) return "B";
@@ -199,7 +199,7 @@ int main() {
                                 maxCombo = combo;
                             }
 
-                            if (bestDiff <= 0.09f) {
+                            if (bestDiff <= 1.0f) {
                                 score += 100 + (combo * 5);
                                 feedback = "PERFECT!";
                             } else {

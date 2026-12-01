@@ -218,7 +218,7 @@ void Renderer::drawResultScreen(const GameResult& result) {
     mvprintw(9, 4, "Total Hit    : %d / %d", result.totalHits, result.totalNotes);
     mvprintw(10, 4, "Akurasi      : %.2f%%", result.accuracy);
 
-    int rankColor = (result.rank == "F" || result.rank == "D") ? 4 : 3;
+    int rankColor = (result.rank == "F" || result.rank == "E") ? 4 : 3;
     attron(COLOR_PAIR(rankColor) | A_BOLD);
     mvprintw(12, 4, "RANK         : %s", result.rank.c_str());
     attroff(COLOR_PAIR(rankColor) | A_BOLD);

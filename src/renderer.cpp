@@ -217,6 +217,9 @@ void Renderer::drawResultScreen(const GameResult& result) {
     mvprintw(8, 4, "Max Combo    : %d", result.maxCombo);
     mvprintw(9, 4, "Total Hit    : %d / %d", result.totalHits, result.totalNotes);
     mvprintw(10, 4, "Akurasi      : %.2f%%", result.accuracy);
+    mvprintw(12, 4, "Perfect Hit   : %d", result.perfectCount);
+    mvprintw(13, 4, "Good Hit      : %d", result.goodCount);
+    mvprintw(14, 4, "Miss Hit      : %d", result.missCount);
 
     int rankColor = (result.rank == "F" || result.rank == "E") ? 4 : 3;
     attron(COLOR_PAIR(rankColor) | A_BOLD);

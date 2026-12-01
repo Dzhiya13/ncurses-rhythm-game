@@ -47,6 +47,7 @@ std::string calculateRank(float accuracy) {
     if (accuracy >= 80.0f) return "B";
     if (accuracy >= 70.0f) return "C";
     if (accuracy >= 60.0f) return "D";
+    if (accuracy >= 50.0f) return "E";
     return "F";
 }
 
@@ -142,6 +143,9 @@ int main() {
             int maxCombo = 0;
             int totalHits = 0;
             int totalNotes = static_cast<int>(notes.size());
+            int perfectCount = 0;
+            int goodCount = 0;
+            int missCount = 0;
             std::string feedback = audioOk ? "READY!" : "NO AUDIO (TIMER)";
 
             auto fallbackStart = std::chrono::steady_clock::now();
@@ -200,9 +204,11 @@ int main() {
                             }
 
                             if (bestDiff <= 0.8f) {
+                                perfectCount++;
                                 score += 100 + (combo * 5);
                                 feedback = "PERFECT!";
                             } else {
+                                goodCount++;
                                 score += 50 + (combo * 2);
                                 feedback = "GOOD!";
                             }
@@ -221,6 +227,7 @@ int main() {
 
                     if (currentTime > note.timestamp + missWindowSec) {
                         note.missed = true;
+                        missCount++;
                         combo = 0;
                         feedback = "MISS!";
                         continue;
@@ -242,9 +249,11 @@ int main() {
             }
 
             closeAudio();
-
-            float accuracy = (totalNotes > 0)
-                ? (static_cast<float>(totalHits) / static_cast<float>(totalNotes)) * 100.0f
+            
+            int judgedNotes = perfectCount + goodCount + missCount;
+            float weightedHits = static_cast<float>(perfectCount) + (static_cast<float>(goodCount) * 0.5f);
+            float accuracy = (judgedNotes > 0)
+                ? (weightedHits / static_cast<float>(judgedNotes)) * 100.0f
                 : 0.0f;
 
             lastResult = GameResult{
